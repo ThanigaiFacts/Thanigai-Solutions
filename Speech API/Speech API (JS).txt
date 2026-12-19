@@ -1,0 +1,6 @@
+Speak Button - Dynamic Action Clicked
+-------------------------------------
+speechSynthesis.cancel();
+const msg = new SpeechSynthesisUtterance($v("P1_TEXT"));
+msg.lang = "en-IN";
+speechSynthesis.speak(msg);
