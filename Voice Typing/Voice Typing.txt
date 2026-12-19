@@ -1,0 +1,20 @@
+Speak Button - Clicked Dynamic Action
+--------------------------------------
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  
+
+if (!SR) {
+  apex.message.alert("Voice typing is not supported in this browser.");
+} else {
+  const rec = new SR();
+  rec.lang = "en-IN";  
+
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript;
+    const oldText = $v("P51_NOTES");
+    $s("P51_NOTES", oldText ? oldText + " " + spoken : spoken);
+  };
+
+  rec.start();
+}
