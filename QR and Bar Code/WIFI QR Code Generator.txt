@@ -1,0 +1,26 @@
+WIFI QR Code Generator
+----------------------
+
+Dynamic Content
+---------------
+
+declare
+  l_text varchar2(500);
+
+  function esc(p_val varchar2) return varchar2 is
+  begin
+    return regexp_replace(p_val, '([\;,:"])', '\\\1');
+  end esc;
+begin
+  if :P49_WIFI_NAME is null or :P49_WIFI_PASSWORD is null then
+    return '<p>Enter the Wi-Fi details and click Generate.</p>';
+  end if;
+
+  l_text := 'WIFI:T:WPA;S:' || esc(:P49_WIFI_NAME)
+         || ';P:' || esc(:P49_WIFI_PASSWORD) || ';;';
+
+  return apex_barcode.get_qrcode_svg(
+    p_value => l_text,
+    p_size  => 150
+);
+end;
