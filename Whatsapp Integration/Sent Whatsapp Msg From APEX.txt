@@ -1,0 +1,112 @@
+Interactive Report (Query)
+-------------------
+
+Sample Query
+------------
+
+SELECT 1 AS order_id,
+       'Rahul' AS customer_name,
+       1500 AS amount,
+       'PENDING' AS status,
+       -- Replace XXXXXXXXXX with Rahul's 10-digit mobile number
+       'https://wa.me/91XXXXXXXXXX?text=' ||
+       APEX_UTIL.URL_ENCODE(
+         'Hello Rahul, your order #1 of Rs 1500 is pending.'
+       ) AS wa_url,
+       NULL AS whatsapp
+  FROM DUAL
+
+UNION ALL
+
+SELECT 2,
+       'Priya',
+       2500,
+       'SHIPPED',
+       -- Replace XXXXXXXXXX with Priya's 10-digit mobile number
+       'https://wa.me/91XXXXXXXXXX?text=' ||
+       APEX_UTIL.URL_ENCODE(
+         'Hello Priya, your order #2 of Rs 2500 is shipped.'
+       ),
+       NULL
+  FROM DUAL
+
+UNION ALL
+
+SELECT 3,
+       'Arun',
+       3500,
+       'DELIVERED',
+       -- Replace XXXXXXXXXX with Arun's 10-digit mobile number
+       'https://wa.me/91XXXXXXXXXX?text=' ||
+       APEX_UTIL.URL_ENCODE(
+         'Hello Arun, your order #3 of Rs 3500 is delivered.'
+       ),
+       NULL
+  FROM DUAL
+
+UNION ALL
+
+SELECT 4,
+       'Kavitha',
+       4500,
+       'PROCESSING',
+       -- Replace XXXXXXXXXX with Kavitha's 10-digit mobile number
+       'https://wa.me/91XXXXXXXXXX?text=' ||
+       APEX_UTIL.URL_ENCODE(
+         'Hello Kavitha, your order #4 of Rs 4500 is processing.'
+       ),
+       NULL
+  FROM DUAL
+
+UNION ALL
+
+SELECT 5,
+       'Suresh',
+       5500,
+       'CANCELLED',
+       -- Replace XXXXXXXXXX with Suresh's 10-digit mobile number
+       'https://wa.me/91XXXXXXXXXX?text=' ||
+       APEX_UTIL.URL_ENCODE(
+         'Hello Suresh, your order #5 of Rs 5500 is cancelled.'
+       ),
+       NULL
+  FROM DUAL
+
+ORDER BY 1;
+
+
+WA_URL Column - Under (HTML Expression)
+---------------------------------------
+
+<a href="#WA_URL#" target="_blank" title="Send on WhatsApp"> 
+  <svg xmlns="http://www.w3.org/2000/svg"
+     width="24" height="24"
+     viewBox="0 0 32 32"
+     fill="#25D366">
+  <path d="M16 2.5A13.4 13.4 0 0 0 4.5 22.8L3 29l6.4-1.5A13.4 13.4 0 1 0 16 2.5z"/>
+  <path fill="#fff" d="M23.2 19.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 3.5 1.4 3.5.9 4.2.9.6-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/>
+</svg>
+</a>  
+
+=====================================================================
+
+Custom Message
+--------------
+Sent To Whatapp Button
+----------------------
+
+Dynamic Action (Execute JavaScript Code)
+-----------------------------------------
+
+  var phone = apex.item("P113_MOBILE_NO").getValue()
+  var text = apex.item("P113_DESCRIPTION").getValaue()
+
+  alert(phone + " => " + text)
+
+  if(phone != "" && text != ""){
+    window.open("https://wa.me/" + phone + "?text=" +
+              encodeURIComponent(text), "_blank");
+  }
+  else{
+    apex.message.alert("Please fill all the details")
+  }
